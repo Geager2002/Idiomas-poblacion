@@ -44,18 +44,18 @@
 
 <div class="caja">
   <h2>Inscríbete</h2>
-  <form onsubmit="alert('¡Bienvenido a Idiomas Población!'); return false;">
-    <input type="text" placeholder="Tu nombre" required><br>
-    <input type="tel" placeholder="Tu WhatsApp" required><br>
-    <select>
-      <option>Inglés</option>
-      <option>Francés</option>
-      <option>Alemán</option>
-      <option>Italiano</option>
-      <option>Japonés</option>
-      <option>Coreano</option>
+  <form action="https://formspree.io/f/xrpqvrlk" method="POST">
+    <input type="text" name="nombre" placeholder="Tu nombre" required><br>
+    <input type="tel" name="whatsapp" placeholder="Tu WhatsApp" required><br>
+    <select name="idioma">
+      <option value="Inglés">Inglés</option>
+      <option value="Francés">Francés</option>
+      <option value="Alemán">Alemán</option>
+      <option value="Italiano">Italiano</option>
+      <option value="Japonés">Japonés</option>
+      <option value="Coreano">Coreano</option>
     </select><br>
-    <button>Enviar</button>
+    <button type="submit">Enviar</button>
   </form>
 </div>
 
