@@ -1,94 +1,125 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <title>Idiomas Población</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes y Precios</title>
   <style>
-    body { font-family: Arial; background: #f2f2f2; margin: 0; text-align: center; }
-    header { background: #1A3A5A; color: white; padding: 20px; }
-    header h1 { margin: 0; }
-    .caja { background: white; margin: 20px; padding: 20px; border-radius: 10px; }
-    button { background: #FF6B35; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
-    input, select { padding: 10px; margin: 5px; width: 80%; }
-    table { margin: auto; background: white; }
-    td, th { padding: 10px; border: 1px solid #ccc; }
-  </style>
-</head>
-<body>
-
-<header>
-  <h1>🌍 IDIOMAS POBLACIÓN</h1>
-  <p>Escuela de idiomas para toda la población</p>
-  <button onclick="alert('¡Gracias por inscribirte!')">Quiero mi clase gratis</button>
-</header>
-
-<div class="caja">
-  <h2>Nuestros Idiomas</h2>
-  <p>🇺🇸 Inglés</p>
-  <p>🇫🇷 Francés</p>
-  <p>🇩🇪 Alemán</p>
-  <p>🇮🇹 Italiano</p>
-  <p>🇯🇵 Japonés</p>
-  <p>🇰🇷 Coreano</p>
-</div>
-
-<div class="caja">
-  <h2>Precios</h2>
-  <table>
-    <tr><th>Plan</th><th>Precio</th></tr>
-    <tr><td>Básico</td><td>$399 / mes</td></tr>
-    <tr><td>Total</td><td>$699 / mes</td></tr>
-    <tr><td>Kids</td><td>$299 / mes</td></tr>
-  </table>
-</div>
-
-<div class="caja">
-  <h2>Inscríbete</h2>
- `<p id="plan-elegido-texto" style="font-weight: bold; color: #FF6B35; margin-bottom: 15px;"></p>`
-  <form action="https://formspree.io/f/xrpqvrlk" method="POST">
-    <input type="text" name="nombre" placeholder="Tu nombre" required><br>
-    <input type="tel" name="whatsapp" placeholder="Tu WhatsApp" required><br>
-    <select name="idioma">
-      <option value="Inglés">Inglés</option>
-      <option value="Francés">Francés</option>
-      <option value="Alemán">Alemán</option>
-      <option value="Italiano">Italiano</option>
-      <option value="Japonés">Japonés</option>
-      <option value="Coreano">Coreano</option>
-    </select><br>
-    <button type="submit">Enviar</button>
-  </form>
-</div>
-
-<p>📍 Culiacán, Sin. | 📞 667-123-4567</p>
-<p>© 2026 Idiomas Población</p>
-<footer>
-
-  <script>
-    function seleccionarPlan(nombrePlan) {
-      const form = document.querySelector('#inscripcion form');
-      if (form) {
-        let inputPlan = form.querySelector('input[name="plan_seleccionado"]');
-        if (!inputPlan) {
-          inputPlan = document.createElement('input');
-          inputPlan.type = 'hidden';
-          inputPlan.name = 'plan_seleccionado';
-          form.appendChild(inputPlan);
-        }
-        inputPlan.value = nombrePlan;
-      }
-
-      const aviso = document.getElementById('plan-elegido-texto');
-      if (aviso) {
-        aviso.textContent = Plan seleccionado: ${nombrePlan}`;
-      }
-
-      const seccionInscripcion = document.getElementById('inscripcion');
-      if (seccionInscripcion) {
-        seccionInscripcion.scrollIntoView({ behavior: 'smooth' });
-      }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-  </script>
-</footer>
-</body>
-</html>
+
+    body {
+      background-color: #f4f7f6;
+      color: #333;
+      padding: 40px 20px;
+    }
+
+    h1, h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p.subtitulo {
+      text-align: center;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    /* Contenedor de tarjetas de precios */
+    .precios-contenedor {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto 60px auto;
+    }
+
+    .tarjeta {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      padding: 30px;
+      width: 310px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-5px);
+    }
+
+    .tarjeta.destacada {
+      border: 2px solid #007bff;
+      position: relative;
+    }
+
+    .etiqueta-popular {
+      background: #007bff;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 20px;
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tarjeta h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .precio {
+      font-size: 36px;
+      font-weight: bold;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+
+    .precio span {
+      font-size: 14px;
+      color: #777;
+      font-weight: normal;
+    }
+
+    .tarjeta ul {
+      list-style: none;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    .tarjeta ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 15px;
+    }
+
+    .tarjeta ul li:last-child {
+      border-bottom: none;
+    }
+
+    .btn-plan {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    .btn-plan:hover {
+      background-
