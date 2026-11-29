@@ -35,7 +35,21 @@
             text-align: center;
             font-size: 2rem;
             color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+        .moneda-info {
+            text-align: center;
             margin-bottom: 2rem;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .moneda-info select {
+            margin-left: 0.5rem;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 0.95rem;
+            background: white;
         }
         .grid-idiomas, .grid-planes {
             display: grid;
@@ -222,15 +236,32 @@
 
         <!-- Planes -->
         <h2 id="planes" class="section-title">Planes de Estudio</h2>
+        <div class="moneda-info">
+            <label for="selectorMoneda">Moneda:</label>
+            <select id="selectorMoneda">
+                <option value="MXN">MXN ($)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="COP">COP ($)</option>
+                <option value="ARS">ARS ($)</option>
+                <option value="CLP">CLP ($)</option>
+            </select>
+            <span id="notaConversion" style="display:block; font-size:0.8rem; color:#777; margin-top:0.3rem;">
+                Precios base en MXN. Conversión automática aproximada.
+            </span>
+        </div>
+
         <div class="grid-planes">
             <div class="card">
                 <div class="card-content">
                     <div>
                         <h3>Plan Básico</h3>
                         <p>Acceso a lecciones grabadas, ejercicios interactivos y material descargable.</p>
-                        <div class="precio">$19 / mes</div>
+                        <div class="precio" data-mxn="350">$350 MXN / mes</div>
                     </div>
-                    <a href="#inscripcion" class="btn">Elegir Básico</a>
+                    <a href="#inscripcion" class="btn btn-plan" data-plan="Básico">Elegir Básico</a>
                 </div>
             </div>
 
@@ -239,9 +270,9 @@
                     <div>
                         <h3>Plan Intermedio</h3>
                         <p>Todo lo del Básico más 4 clases grupales en vivo al mes y práctica de conversación.</p>
-                        <div class="precio">$39 / mes</div>
+                        <div class="precio" data-mxn="700">$700 MXN / mes</div>
                     </div>
-                    <a href="#inscripcion" class="btn">Elegir Intermedio</a>
+                    <a href="#inscripcion" class="btn btn-plan" data-plan="Intermedio">Elegir Intermedio</a>
                 </div>
             </div>
 
@@ -250,9 +281,9 @@
                     <div>
                         <h3>Plan Premium</h3>
                         <p>Clases particulares 1 a 1 con profesores nativos, retroalimentación y certificado.</p>
-                        <div class="precio">$79 / mes</div>
+                        <div class="precio" data-mxn="1400">$1,400 MXN / mes</div>
                     </div>
-                    <a href="#inscripcion" class="btn">Elegir Premium</a>
+                    <a href="#inscripcion" class="btn btn-plan" data-plan="Premium">Elegir Premium</a>
                 </div>
             </div>
         </div>
@@ -288,9 +319,9 @@
                     <label for="plan">Plan</label>
                     <select id="plan" name="plan" required>
                         <option value="">Selecciona un plan</option>
-                        <option value="Básico ($19/mes)">Básico ($19/mes)</option>
-                        <option value="Intermedio ($39/mes)">Intermedio ($39/mes)</option>
-                        <option value="Premium ($79/mes)">Premium ($79/mes)</option>
+                        <option value="Básico">Básico</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Premium">Premium</option>
                     </select>
                 </div>
 
@@ -308,11 +339,113 @@
     </footer>
 
     <script>
-        document.getElementById('formInscripcion').addEventListener('submit', function(e) {
+        // Tasas aproximadas desde 1 MXN (se intentan actualizar en vivo desde Frankfurter/Open API con respaldo local)
+        let tasasDesdeMXN = {
+            MXN: 1,
+            USD: 0.055,
+            EUR: 0.051,
+            CAD: 0.075,
+            GBP: 0.043,
+            COP: 225,
+            ARS: 55,
+            CLP: 52
+        };
+
+        const paisAMoneda = {
+            MX: 'MXN',
+            US: 'USD',
+            ES: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR', PT: 'EUR', NL: 'EUR',
+            CA: 'CAD',
+            GB: 'GBP',
+            CO: 'COP',
+            AR: 'ARS',
+            CL: 'CLP'
+        };
+
+        let monedaActual = 'MXN';
+
+        function formatearPrecio(montoMXN, moneda) {
+            const tasa = tasasDesdeMXN[moneda] ?? 1;
+            const convertido = montoMXN * tasa;
+            const decimales = (moneda === 'COP' || moneda === 'ARS' || moneda === 'CLP') ? 0 : 2;
+            const valorFormateado = convertido.toLocaleString('es-MX', {
+                minimumFractionDigits: decimales,
+                maximumFractionDigits: decimales
+            });
+            return `$${valorFormateado} ${moneda} / mes`;
+        }
+
+        function actualizarPrecios() {
+            document.querySelectorAll('.precio[data-mxn]').forEach(el => {
+                const mxn = parseFloat(el.getAttribute('data-mxn'));
+                el.textContent = formatearPrecio(mxn, monedaActual);
+            });
+
+            const selectPlan = document.getElementById('plan');
+            Array.from(selectPlan.options).forEach(opt => {
+                if (!opt.value) return;
+                const baseMap = { 'Básico': 350, 'Intermedio': 700, 'Premium': 1400 };
+                const mxn = baseMap[opt.value];
+                opt.textContent = `${opt.value} (${formatearPrecio(mxn, monedaActual).replace(' / mes', '')}/mes)`;
+            });
+        }
+
+        async function cargarTasasYDetectarPais() {
+            try {
+                const resTasas = await fetch('https://open.er-api.com/v6/latest/MXN');
+                if (resTasas.ok) {
+                    const data = await resTasas.json();
+                    if (data && data.rates) {
+                        Object.keys(tasasDesdeMXN).forEach(m => {
+                            if (data.rates[m]) tasasDesdeMXN[m] = data.rates[m];
+                        });
+                    }
+                }
+            } catch (_) {
+                // Usa tasas de respaldo si no hay conexión externa
+            }
+
+            try {
+                const resGeo = await fetch('https://ipapi.co/json/');
+                if (resGeo.ok) {
+                    const geo = await resGeo.json();
+                    const monedaDetectada = paisAMoneda[geo.country_code];
+                    if (monedaDetectada && tasasDesdeMXN[monedaDetectada]) {
+                        monedaActual = monedaDetectada;
+                        document.getElementById('selectorMoneda').value = monedaActual;
+                    }
+                }
+            } catch (_) {
+                // Mantiene MXN por defecto
+            }
+
+            actualizarPrecios();
+        }
+
+        document.getElementById('selectorMoneda').addEventListener('change', function () {
+            monedaActual = this.value;
+            actualizarPrecios();
+        });
+
+        document.querySelectorAll('.btn-plan').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const planElegido = this.getAttribute('data-plan');
+                const selectPlan = document.getElementById('plan');
+                if (selectPlan && planElegido) {
+                    selectPlan.value = planElegido;
+                }
+            });
+        });
+
+        document.getElementById('formInscripcion').addEventListener('submit', function (e) {
             e.preventDefault();
             document.getElementById('mensajeExito').style.display = 'block';
             this.reset();
+            actualizarPrecios();
         });
+
+        actualizarPrecios();
+        cargarTasasYDetectarPais();
     </script>
 
 </body>
