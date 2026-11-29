@@ -1,297 +1,379 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planes y Contacto</title>
+  <title>Idiomas Población</title>
   <style>
+    :root {
+      --primary-color: #1A3A5A;
+      --secondary-color: #FF6B35;
+      --bg-color: #f0f7ff;
+      --text-color: #2b2b2b;
+      --white: #ffffff;
+      --accent-grad: linear-gradient(135deg, #1A3A5A 0%, #25588c 100%);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background-color: #f4f7f6;
-      color: #333;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
       line-height: 1.6;
-      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header {
+      background: var(--accent-grad);
+      color: var(--white);
+      padding: 80px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin-bottom: 20px;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    header p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      background-color: var(--secondary-color);
+      color: var(--white);
+      border: none;
+      padding: 18px 40px;
+      border-radius: 35px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .cta-button:hover {
+      background-color: #e55a28;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(255, 107, 53, 0.5);
     }
 
     .container {
       max-width: 1100px;
-      margin: 0 auto;
+      margin: 60px auto;
+      padding: 0 20px;
     }
 
-    h1, h2 {
-      text-align: center;
-      margin-bottom: 15px;
-      color: #1a202c;
-    }
-
-    p.subtitle {
-      text-align: center;
-      color: #666;
-      margin-bottom: 40px;
-    }
-
-    /* Tarjetas de Precios */
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+    .box {
+      background-color: var(--white);
       margin-bottom: 60px;
+      padding: 50px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
 
-    .card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      text-align: center;
-      transition: transform 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .card.featured {
-      border: 2px solid #2563eb;
+    .box h2 {
+      margin-bottom: 40px;
+      color: var(--primary-color);
+      font-size: 2.2rem;
       position: relative;
     }
 
-    .badge {
-      background: #2563eb;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: bold;
-      padding: 4px 12px;
-      border-radius: 20px;
-      position: absolute;
-      top: -12px;
-      left: 50%;
-      transform: translateX(-50%);
+    .box h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--secondary-color);
+      margin: 15px auto 0;
+      border-radius: 2px;
     }
 
-    .card h3 {
+    .grid-idiomas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .tarjeta-idioma {
+      background-color: #f8f9fa;
+      border-radius: 15px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid #eaeaea;
+    }
+
+    .tarjeta-idioma:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .tarjeta-idioma img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .tarjeta-contenido {
+      padding: 25px;
+    }
+
+    .tarjeta-contenido h3 {
       font-size: 1.5rem;
-      margin-bottom: 10px;
+      color: var(--primary-color);
     }
 
-    .price {
-      font-size: 2.5rem;
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .price-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      border: 2px solid #eaeaea;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-card:hover {
+      border-color: var(--secondary-color);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .plan-name {
+      font-size: 1.4rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
       font-weight: bold;
-      color: #2563eb;
-      margin: 15px 0;
     }
 
-    .price span {
+    .plan-price {
+      font-size: 2.5rem;
+      color: var(--text-color);
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
+
+    .plan-price span {
       font-size: 1rem;
       color: #666;
       font-weight: normal;
     }
 
-    .features {
-      list-style: none;
-      margin: 20px 0 30px;
-      text-align: left;
-    }
-
-    .features li {
-      padding: 8px 0;
-      border-bottom: 1px solid #eee;
-    }
-
-    .features li::before {
-      content: "✓ ";
-      color: #10b981;
-      font-weight: bold;
-    }
-
-    .btn {
-      background-color: #2563eb;
-      color: #fff;
+    .btn-plan {
+      background-color: var(--primary-color);
+      color: var(--white);
       border: none;
-      padding: 12px 20px;
-      font-size: 1rem;
-      border-radius: 8px;
+      padding: 15px 30px;
+      border-radius: 30px;
       cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-decoration: none;
       width: 100%;
-      font-weight: 600;
-      transition: background-color 0.2s;
     }
 
-    .btn:hover {
-      background-color: #1d4ed8;
+    .btn-plan:hover {
+      background-color: var(--secondary-color);
+      box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
     }
 
-    /* Formulario */
-    .form-section {
-      background: #fff;
-      max-width: 600px;
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 500px;
       margin: 0 auto;
-      padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 1rem;
+      text-align: left;
     }
 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #2563eb;
-    }
-
-    .mensaje-exito {
-      display: none;
-      background-color: #d1fae5;
-      color: #065f46;
-      padding: 15px;
-      border-radius: 8px;
-      margin-top: 20px;
-      text-align: center;
+    label {
+      display: block;
+      margin-bottom: 8px;
       font-weight: 600;
+      color: var(--primary-color);
+      text-align: center;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 8px rgba(255, 107, 53, 0.2);
+    }
+
+    footer {
+      padding: 50px 20px;
+      background-color: var(--primary-color);
+      color: var(--white);
+      font-size: 1rem;
+      margin-top: 60px;
+    }
+
+    .footer-info {
+      margin-bottom: 15px;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h1>Nuestros Planes</h1>
-    <p class="subtitle">Elige el plan que mejor se adapte a tus necesidades</p>
+  <header>
+    <h1>🌍 IDIOMAS POBLACIÓN</h1>
+    <p>Escuela de idiomas para toda la población</p>
+    <a href="#inscripcion" class="cta-button">Quiero mi clase gratis</a>
+  </header>
 
-    <!-- Tarjetas de precios -->
-    <div class="pricing-grid">
-      <div class="card">
-        <div>
-          <h3>Básico</h3>
-          <div class="price">$199<span>/mes</span></div>
-          <ul class="features">
-            <li>1 Proyecto activo</li>
-            <li>Soporte por correo</li>
-            <li>5 GB de almacenamiento</li>
-          </ul>
+  <main class="container">
+    <section class="box">
+      <h2>Nuestros Idiomas</h2>
+      <div class="grid-idiomas">
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=500&auto=format&fit=crop" alt="Inglés">
+          <div class="tarjeta-contenido">
+            <h3>🇺🇸 Inglés</h3>
+          </div>
         </div>
-        <button class="btn" onclick="seleccionarPlan('Básico')">Elegir Básico</button>
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1502602898657-3691763c3d10?q=80&w=500&auto=format&fit=crop" alt="Francés">
+          <div class="tarjeta-contenido">
+            <h3>🇫🇷 Francés</h3>
+          </div>
+        </div>
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1467237373333-31f618a7a0fc?q=80&w=500&auto=format&fit=crop" alt="Alemán">
+          <div class="tarjeta-contenido">
+            <h3>🇩🇪 Alemán</h3>
+          </div>
+        </div>
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1529260830199-42c1512656b6?q=80&w=500&auto=format&fit=crop" alt="Italiano">
+          <div class="tarjeta-contenido">
+            <h3>🇮🇹 Italiano</h3>
+          </div>
+        </div>
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=500&auto=format&fit=crop" alt="Japonés">
+          <div class="tarjeta-contenido">
+            <h3>🇯🇵 Japonés</h3>
+          </div>
+        </div>
+        <div class="tarjeta-idioma">
+          <img src="https://images.unsplash.com/photo-1517154421773-0529f298451b?q=80&w=500&auto=format&fit=crop" alt="Coreano">
+          <div class="tarjeta-contenido">
+            <h3>🇰🇷 Coreano</h3>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="card featured">
-        <span class="badge">MÁS POPULAR</span>
-        <div>
-          <h3>Profesional</h3>
-          <div class="price">$499<span>/mes</span></div>
-          <ul class="features">
-            <li>5 Proyectos activos</li>
-            <li>Soporte prioritario 24/7</li>
-            <li>50 GB de almacenamiento</li>
-            <li>Dominio personalizado</li>
-          </ul>
+    <section class="box">
+      <h2>Nuestros Planes</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name">Plan Básico</div>
+          <div class="plan-price">$199 <span>/ mes</span></div>
+          <button type="button" class="btn-plan" onclick="seleccionarPlan('Plan Básico')">Elegir Plan</button>
         </div>
-        <button class="btn" onclick="seleccionarPlan('Profesional')">Elegir Profesional</button>
+        <div class="price-card">
+          <div class="plan-name">Plan Profesional</div>
+          <div class="plan-price">$399 <span>/ mes</span></div>
+          <button type="button" class="btn-plan" onclick="seleccionarPlan('Plan Profesional')">Elegir Plan</button>
+        </div>
+        <div class="price-card">
+          <div class="plan-name">Plan Empresarial</div>
+          <div class="plan-price">$999 <span>/ mes</span></div>
+          <button type="button" class="btn-plan" onclick="seleccionarPlan('Plan Empresarial')">Elegir Plan</button>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <div>
-          <h3>Empresarial</h3>
-          <div class="price">$999<span>/mes</span></div>
-          <ul class="features">
-            <li>Proyectos ilimitados</li>
-            <li>Asesor dedicado</li>
-            <li>Almacenamiento ilimitado</li>
-            <li>Analíticas avanzadas</li>
-          </ul>
-        </div>
-        <button class="btn" onclick="seleccionarPlan('Empresarial')">Elegir Empresarial</button>
-      </div>
-    </div>
-
-    <!-- Formulario de solicitud -->
-    <div class="form-section" id="formulario-contacto">
-      <h2>Solicitar Plan</h2>
-      <p class="subtitle">Completa tus datos y nos pondremos en contacto contigo</p>
-
-      <form id="registroForm" onsubmit="enviarFormulario(event)">
+    <section id="inscripcion" class="box">
+      <h2>Inscríbete</h2>
+      <form action="https://formspree.io/f/xrpqvrlk" method="POST">
         <div class="form-group">
-          <label for="nombre">Nombre completo</label>
-          <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+          <label for="nombre">Tu nombre</label>
+          <input id="nombre" name="nombre" type="text" placeholder="Ej. José" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="whatsapp">Tu WhatsApp</label>
+          <input id="whatsapp" name="whatsapp" type="tel" placeholder="Ej. 6674982345" required>
         </div>
 
         <div class="form-group">
-          <label for="correo">Correo electrónico</label>
-          <input type="email" id="correo" required placeholder="correo@ejemplo.com">
-        </div>
-
-        <div class="form-group">
-          <label for="plan">Plan seleccionado</label>
-          <select id="plan" required>
-            <option value="">-- Selecciona un plan --</option>
-            <option value="Básico">Plan Básico ($199/mes)</option>
-            <option value="Profesional">Plan Profesional ($499/mes)</option>
-            <option value="Empresarial">Plan Empresarial ($999/mes)</option>
+          <label for="idioma">Idioma de interés</label>
+          <select id="idioma" name="idioma">
+            <option value="Inglés">Inglés</option>
+            <option value="Francés">Francés</option>
+            <option value="Alemán">Alemán</option>
+            <option value="Italiano">Italiano</option>
+            <option value="Japonés">Japonés</option>
+            <option value="Coreano">Coreano</option>
           </select>
         </div>
 
-        <div class="form-group">
-          <label for="comentarios">Comentarios adicionales (opcional)</label>
-          <textarea id="comentarios" rows="3" placeholder="Cuéntanos más sobre tu proyecto..."></textarea>
-        </div>
+        <!-- Campo oculto para el plan seleccionado -->
+        <input type="hidden" id="plan_seleccionado" name="plan_seleccionado" value="Plan Básico">
 
-        <button type="submit" class="btn">Enviar Solicitud</button>
+        <button type="submit" class="cta-button">Enviar</button>
       </form>
+    </section>
+  </main>
 
-      <div id="mensajeExito" class="mensaje-exito"></div>
+  <footer>
+    <div class="footer-info">
+      <p>📍 Culiacán, Sin. | 📞 667-123-4567</p>
     </div>
-  </div>
+    <p>© 2026 Idiomas Población</p>
+  </footer>
 
   <script>
-    // Función al hacer clic en los botones de las tarjetas
     function seleccionarPlan(nombrePlan) {
-      const selectPlan = document.getElementById('plan');
-      selectPlan.value = nombrePlan;
+      const inputPlan = document.getElementById('plan_seleccionado');
+      if (inputPlan) {
+        inputPlan.value = nombrePlan;
+      }
+      
+      const seccionInscripcion = document.getElementById('inscripcion');
+      if (seccionInscripcion) {
+        seccionInscripcion.scrollIntoView({ behavior: 'smooth' });
+      }
 
-      // Desplazar suavemente hacia el formulario
-      document.getElementById('formulario-contacto').scrollIntoView({
-        behavior: 'smooth'
-      });
-    }
-
-    // Función al enviar el formulario
-    function enviarFormulario(event) {
-      event.preventDefault();
-
-      const nombre = document.getElementById('nombre').value;
-      const plan = document.getElementById('plan').value;
-      const mensajeDiv = document.getElementById('mensajeExito');
-
-      mensajeDiv.textContent = `¡Gracias, ${nombre}! Hemos recibido tu solicitud para el plan ${plan}.`;
-      mensajeDiv.style.display = 'block';
-
-      document.getElementById('registroForm').reset();
+      alert(`Has seleccionado el ${nombrePlan}. Completa tus datos para inscribirte.`);
     }
   </script>
 
