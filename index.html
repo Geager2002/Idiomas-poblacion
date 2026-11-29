@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planes y Precios</title>
+  <title>Planes y Contacto</title>
   <style>
     * {
       box-sizing: border-box;
@@ -15,36 +15,40 @@
     body {
       background-color: #f4f7f6;
       color: #333;
+      line-height: 1.6;
       padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
     h1, h2 {
       text-align: center;
-      margin-bottom: 10px;
+      margin-bottom: 15px;
+      color: #1a202c;
     }
 
-    p.subtitulo {
+    p.subtitle {
       text-align: center;
       color: #666;
       margin-bottom: 40px;
     }
 
-    /* Contenedor de tarjetas de precios */
-    .precios-contenedor {
-      display: flex;
-      justify-content: center;
+    /* Tarjetas de Precios */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 25px;
-      flex-wrap: wrap;
-      max-width: 1100px;
-      margin: 0 auto 60px auto;
+      margin-bottom: 60px;
     }
 
-    .tarjeta {
+    .card {
       background: #fff;
       border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
       padding: 30px;
-      width: 310px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       text-align: center;
       transition: transform 0.3s ease;
       display: flex;
@@ -52,21 +56,21 @@
       justify-content: space-between;
     }
 
-    .tarjeta:hover {
+    .card:hover {
       transform: translateY(-5px);
     }
 
-    .tarjeta.destacada {
-      border: 2px solid #007bff;
+    .card.featured {
+      border: 2px solid #2563eb;
       position: relative;
     }
 
-    .etiqueta-popular {
-      background: #007bff;
+    .badge {
+      background: #2563eb;
       color: #fff;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: bold;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 20px;
       position: absolute;
       top: -12px;
@@ -74,52 +78,222 @@
       transform: translateX(-50%);
     }
 
-    .tarjeta h3 {
-      font-size: 22px;
-      margin-bottom: 15px;
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
     }
 
-    .precio {
-      font-size: 36px;
+    .price {
+      font-size: 2.5rem;
       font-weight: bold;
-      color: #007bff;
-      margin-bottom: 20px;
+      color: #2563eb;
+      margin: 15px 0;
     }
 
-    .precio span {
-      font-size: 14px;
-      color: #777;
+    .price span {
+      font-size: 1rem;
+      color: #666;
       font-weight: normal;
     }
 
-    .tarjeta ul {
+    .features {
       list-style: none;
-      margin-bottom: 25px;
+      margin: 20px 0 30px;
       text-align: left;
     }
 
-    .tarjeta ul li {
+    .features li {
       padding: 8px 0;
       border-bottom: 1px solid #eee;
-      font-size: 15px;
     }
 
-    .tarjeta ul li:last-child {
-      border-bottom: none;
+    .features li::before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: bold;
     }
 
-    .btn-plan {
-      background-color: #007bff;
-      color: white;
+    .btn {
+      background-color: #2563eb;
+      color: #fff;
       border: none;
       padding: 12px 20px;
-      font-size: 16px;
-      font-weight: bold;
+      font-size: 1rem;
       border-radius: 8px;
       cursor: pointer;
       width: 100%;
+      font-weight: 600;
       transition: background-color 0.2s;
     }
 
-    .btn-plan:hover {
-      background-
+    .btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Formulario */
+    .form-section {
+      background: #fff;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .mensaje-exito {
+      display: none;
+      background-color: #d1fae5;
+      color: #065f46;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Nuestros Planes</h1>
+    <p class="subtitle">Elige el plan que mejor se adapte a tus necesidades</p>
+
+    <!-- Tarjetas de precios -->
+    <div class="pricing-grid">
+      <div class="card">
+        <div>
+          <h3>Básico</h3>
+          <div class="price">$199<span>/mes</span></div>
+          <ul class="features">
+            <li>1 Proyecto activo</li>
+            <li>Soporte por correo</li>
+            <li>5 GB de almacenamiento</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="seleccionarPlan('Básico')">Elegir Básico</button>
+      </div>
+
+      <div class="card featured">
+        <span class="badge">MÁS POPULAR</span>
+        <div>
+          <h3>Profesional</h3>
+          <div class="price">$499<span>/mes</span></div>
+          <ul class="features">
+            <li>5 Proyectos activos</li>
+            <li>Soporte prioritario 24/7</li>
+            <li>50 GB de almacenamiento</li>
+            <li>Dominio personalizado</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="seleccionarPlan('Profesional')">Elegir Profesional</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Empresarial</h3>
+          <div class="price">$999<span>/mes</span></div>
+          <ul class="features">
+            <li>Proyectos ilimitados</li>
+            <li>Asesor dedicado</li>
+            <li>Almacenamiento ilimitado</li>
+            <li>Analíticas avanzadas</li>
+          </ul>
+        </div>
+        <button class="btn" onclick="seleccionarPlan('Empresarial')">Elegir Empresarial</button>
+      </div>
+    </div>
+
+    <!-- Formulario de solicitud -->
+    <div class="form-section" id="formulario-contacto">
+      <h2>Solicitar Plan</h2>
+      <p class="subtitle">Completa tus datos y nos pondremos en contacto contigo</p>
+
+      <form id="registroForm" onsubmit="enviarFormulario(event)">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" required placeholder="correo@ejemplo.com">
+        </div>
+
+        <div class="form-group">
+          <label for="plan">Plan seleccionado</label>
+          <select id="plan" required>
+            <option value="">-- Selecciona un plan --</option>
+            <option value="Básico">Plan Básico ($199/mes)</option>
+            <option value="Profesional">Plan Profesional ($499/mes)</option>
+            <option value="Empresarial">Plan Empresarial ($999/mes)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="comentarios">Comentarios adicionales (opcional)</label>
+          <textarea id="comentarios" rows="3" placeholder="Cuéntanos más sobre tu proyecto..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Enviar Solicitud</button>
+      </form>
+
+      <div id="mensajeExito" class="mensaje-exito"></div>
+    </div>
+  </div>
+
+  <script>
+    // Función al hacer clic en los botones de las tarjetas
+    function seleccionarPlan(nombrePlan) {
+      const selectPlan = document.getElementById('plan');
+      selectPlan.value = nombrePlan;
+
+      // Desplazar suavemente hacia el formulario
+      document.getElementById('formulario-contacto').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+
+    // Función al enviar el formulario
+    function enviarFormulario(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById('nombre').value;
+      const plan = document.getElementById('plan').value;
+      const mensajeDiv = document.getElementById('mensajeExito');
+
+      mensajeDiv.textContent = `¡Gracias, ${nombre}! Hemos recibido tu solicitud para el plan ${plan}.`;
+      mensajeDiv.style.display = 'block';
+
+      document.getElementById('registroForm').reset();
+    }
+  </script>
+
+</body>
+</html>
