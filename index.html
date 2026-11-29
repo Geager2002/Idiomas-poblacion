@@ -44,7 +44,7 @@
 
 <div class="caja">
   <h2>Inscríbete</h2>
-  <p id="plan-elegido-texto" style="font-weight: bold; color: #FF6B35; margin-bottom: 15px;"></p>
+ `<p id="plan-elegido-texto" style="font-weight: bold; color: #FF6B35; margin-bottom: 15px;"></p>`
   <form action="https://formspree.io/f/xrpqvrlk" method="POST">
     <input type="text" name="nombre" placeholder="Tu nombre" required><br>
     <input type="tel" name="whatsapp" placeholder="Tu WhatsApp" required><br>
@@ -62,6 +62,33 @@
 
 <p>📍 Culiacán, Sin. | 📞 667-123-4567</p>
 <p>© 2026 Idiomas Población</p>
+<footer>
 
+  <script>
+    function seleccionarPlan(nombrePlan) {
+      const form = document.querySelector('#inscripcion form');
+      if (form) {
+        let inputPlan = form.querySelector('input[name="plan_seleccionado"]');
+        if (!inputPlan) {
+          inputPlan = document.createElement('input');
+          inputPlan.type = 'hidden';
+          inputPlan.name = 'plan_seleccionado';
+          form.appendChild(inputPlan);
+        }
+        inputPlan.value = nombrePlan;
+      }
+
+      const aviso = document.getElementById('plan-elegido-texto');
+      if (aviso) {
+        aviso.textContent = Plan seleccionado: ${nombrePlan}`;
+      }
+
+      const seccionInscripcion = document.getElementById('inscripcion');
+      if (seccionInscripcion) {
+        seccionInscripcion.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</footer>
 </body>
 </html>
