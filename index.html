@@ -6,15 +6,23 @@
   <title>Academia de Idiomas</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-    header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; text-align: center; padding: 3rem 1rem; }
+    body {
+      background-image: linear-gradient(rgba(10, 12, 24, 0.72), rgba(10, 12, 24, 0.72)), url('pngtree-neon-lights-on-brick-wall-background-with-glowing-red-and-purple-image_17199691.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: #fff;
+      line-height: 1.6;
+    }
+    header { background: rgba(30, 60, 114, 0.85); color: white; text-align: center; padding: 3rem 1rem; }
     header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
     .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
-    .section-title { text-align: center; font-size: 2rem; color: #1e3c72; margin-bottom: 1rem; }
-    .moneda-info { text-align: center; margin-bottom: 2rem; font-size: 0.95rem; color: #555; }
-    .moneda-info select { margin-left: 0.5rem; padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid #ccc; font-size: 0.95rem; background: white; }
+    .section-title { text-align: center; font-size: 2rem; color: #fff; margin-bottom: 1rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+    .moneda-info { text-align: center; margin-bottom: 2rem; font-size: 0.95rem; color: #ddd; }
+    .moneda-info select { margin-left: 0.5rem; padding: 0.35rem 0.6rem; border-radius: 6px; border: 1px solid #ccc; font-size: 0.95rem; background: white; color: #333; }
     .grid-idiomas, .grid-planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 4rem; }
-    .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease; display: flex; flex-direction: column; }
+    .card { background: rgba(255, 255, 255, 0.95); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); transition: transform 0.3s ease; display: flex; flex-direction: column; color: #333; }
     .card:hover { transform: translateY(-5px); }
     .card img { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid #eee; }
     .card-content { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -23,12 +31,12 @@
     .precio { font-size: 1.6rem; font-weight: bold; color: #2a5298; margin: 0.5rem 0 1rem; }
     .btn { display: inline-block; background: #2a5298; color: white; padding: 0.7rem 1.2rem; text-decoration: none; border-radius: 6px; font-weight: bold; text-align: center; border: none; cursor: pointer; transition: background 0.3s; }
     .btn:hover { background: #1e3c72; }
-    .form-box { background: white; max-width: 600px; margin: 0 auto 3rem; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+    .form-box { background: rgba(255, 255, 255, 0.95); max-width: 600px; margin: 0 auto 3rem; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); color: #333; }
     .form-group { margin-bottom: 1.2rem; }
     .form-group label { display: block; margin-bottom: 0.4rem; font-weight: bold; color: #333; }
     .form-group input, .form-group select { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; }
     .mensaje-exito { display: none; margin-top: 1rem; padding: 1rem; background: #e6f4ea; color: #137333; border-radius: 6px; font-weight: bold; text-align: center; }
-    footer { text-align: center; padding: 2rem; background: #222; color: #aaa; margin-top: 3rem; }
+    footer { text-align: center; padding: 2rem; background: rgba(34, 34, 34, 0.9); color: #ccc; margin-top: 3rem; }
   </style>
 </head>
 <body>
@@ -39,7 +47,6 @@
   </header>
 
   <div class="container">
-    <!-- Idiomas -->
     <h2 class="section-title">Nuestros Idiomas</h2>
     <div class="grid-idiomas">
       <div class="card">
@@ -109,7 +116,6 @@
       </div>
     </div>
 
-    <!-- Planes -->
     <h2 id="planes" class="section-title">Planes de Estudio</h2>
     <div class="moneda-info">
       <label for="selectorMoneda">Moneda:</label>
@@ -123,7 +129,7 @@
         <option value="ARS">ARS ($)</option>
         <option value="CLP">CLP ($)</option>
       </select>
-      <span id="notaConversion" style="display:block; font-size:0.8rem; color:#777; margin-top:0.3rem;">
+      <span id="notaConversion" style="display:block; font-size:0.8rem; color:#aaa; margin-top:0.3rem;">
         Precios base en MXN. Conversión automática aproximada.
       </span>
     </div>
@@ -163,7 +169,6 @@
       </div>
     </div>
 
-    <!-- Formulario de inscripción -->
     <h2 id="inscripcion" class="section-title">Inscríbete Ahora</h2>
     <div class="form-box">
       <form id="formInscripcion" action="https://formspree.io/f/xrpqvrlk" method="POST">
@@ -213,7 +218,6 @@
   </footer>
 
   <script>
-    // Tasas aproximadas desde 1 MXN
     let tasasDesdeMXN = { MXN: 1, USD: 0.055, EUR: 0.051, CAD: 0.075, GBP: 0.043, COP: 225, ARS: 55, CLP: 52 };
     const paisAMoneda = { MX: 'MXN', US: 'USD', ES: 'EUR', FR: 'EUR', DE: 'EUR', IT: 'EUR', PT: 'EUR', NL: 'EUR', CA: 'CAD', GB: 'GBP', CO: 'COP', AR: 'ARS', CL: 'CLP' };
     let monedaActual = 'MXN';
@@ -283,7 +287,6 @@
       });
     });
 
-    // Envío del formulario a Formspree manteniendo tu alerta de éxito en la misma página
     document.getElementById('formInscripcion').addEventListener('submit', async function (e) {
       e.preventDefault();
       const form = this;
