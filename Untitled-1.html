@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Idiomas Población</title>
+  <style>
+    body { font-family: Arial; background: #f2f2f2; margin: 0; text-align: center; }
+    header { background: #1A3A5A; color: white; padding: 20px; }
+    header h1 { margin: 0; }
+    .caja { background: white; margin: 20px; padding: 20px; border-radius: 10px; }
+    button { background: #FF6B35; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; }
+    input, select { padding: 10px; margin: 5px; width: 80%; }
+    table { margin: auto; background: white; }
+    td, th { padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🌍 IDIOMAS POBLACIÓN</h1>
+  <p>Escuela de idiomas para toda la población</p>
+  <button onclick="alert('¡Gracias por inscribirte!')">Quiero mi clase gratis</button>
+</header>
+
+<div class="caja">
+  <h2>Nuestros Idiomas</h2>
+  <p>🇺🇸 Inglés</p>
+  <p>🇫🇷 Francés</p>
+  <p>🇩🇪 Alemán</p>
+  <p>🇮🇹 Italiano</p>
+  <p>🇯🇵 Japonés</p>
+  <p>🇰🇷 Coreano</p>
+</div>
+
+<div class="caja">
+  <h2>Precios</h2>
+  <table>
+    <tr><th>Plan</th><th>Precio</th></tr>
+    <tr><td>Básico</td><td>$399 / mes</td></tr>
+    <tr><td>Total</td><td>$699 / mes</td></tr>
+    <tr><td>Kids</td><td>$299 / mes</td></tr>
+  </table>
+</div>
+
+<div class="caja">
+  <h2>Inscríbete</h2>
+  <form onsubmit="alert('¡Bienvenido a Idiomas Población!'); return false;">
+    <input type="text" placeholder="Tu nombre" required><br>
+    <input type="tel" placeholder="Tu WhatsApp" required><br>
+    <select>
+      <option>Inglés</option>
+      <option>Francés</option>
+      <option>Alemán</option>
+      <option>Italiano</option>
+      <option>Japonés</option>
+      <option>Coreano</option>
+    </select><br>
+    <button>Enviar</button>
+  </form>
+</div>
+
+<p>📍 Culiacán, Sin. | 📞 667-123-4567</p>
+<p>© 2026 Idiomas Población</p>
+
+</body>
+</html>
